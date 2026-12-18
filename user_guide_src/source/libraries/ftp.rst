@@ -7,8 +7,8 @@ server. Remote files can also be moved, renamed, and deleted. The FTP
 class also includes a "mirroring" function that permits an entire local
 directory to be recreated remotely via FTP.
 
-.. note:: SFTP and SSL FTP protocols are not supported, only standard
-	FTP.
+.. note:: The FTP Class supports standard FTP and SSL FTP (FTPS). SFTP
+	(SSH File Transfer Protocol) is not supported.
 
 .. contents::
   :local:
@@ -110,6 +110,7 @@ Class Reference
 			$config['username'] = 'your-username';
 			$config['password'] = 'your-password';
 			$config['port']     = 21;
+			$config['ssl']      = TRUE;
 			$config['passive']  = FALSE;
 			$config['debug']    = TRUE;
 
@@ -131,6 +132,7 @@ Class Reference
 		**username**   n/a             FTP username
 		**password**   n/a             FTP password
 		**port**       21              FTP server port number
+		**ssl**        FALSE           TRUE/FALSE (boolean): Whether to use SSL FTP (FTPS)
 		**debug**      FALSE           TRUE/FALSE (boolean): Whether to enable debugging to display error messages
 		**passive**    TRUE            TRUE/FALSE (boolean): Whether to use passive mode
 		============== =============== =============================================================================
