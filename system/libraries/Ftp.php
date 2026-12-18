@@ -153,7 +153,7 @@ class CI_FTP {
 			$this->initialize($config);
 		}
 
-		if (FALSE === ($this->conn_id = @ftp_connect($this->hostname, $this->port)))
+		if (FALSE === ($this->conn_id = @ftp_ssl_connect($this->hostname, $this->port)))
 		{
 			if ($this->debug === TRUE)
 			{
