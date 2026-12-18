@@ -113,6 +113,7 @@ Usage example::
 		echo $field->type;
 		echo $field->max_length;
 		echo $field->primary_key;
+		echo $field->is_nullable;
 	}
 
 If you have run a query already you can use the result object instead of
@@ -127,4 +128,5 @@ database:
 -  name - column name
 -  max_length - maximum length of the column
 -  primary_key - 1 if the column is a primary key
+-  is_nullable - 1 if the column is nullable (MySQLi driver)
 -  type - the type of the column
