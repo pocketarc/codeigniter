@@ -78,6 +78,13 @@ class CI_FTP {
 	public $port = 21;
 
 	/**
+	 * SSL FTP flag
+	 *
+	 * @var	bool
+	 */
+	public $ssl = FALSE;
+
+	/**
 	 * Passive mode flag
 	 *
 	 * @var	bool
@@ -153,7 +160,16 @@ class CI_FTP {
 			$this->initialize($config);
 		}
 
-		if (FALSE === ($this->conn_id = @ftp_connect($this->hostname, $this->port)))
+		if ($this->ssl === TRUE)
+		{
+			$this->conn_id = @ftp_ssl_connect($this->hostname, $this->port);
+		}
+		else
+		{
+			$this->conn_id = @ftp_connect($this->hostname, $this->port);
+		}
+
+		if (FALSE === $this->conn_id)
 		{
 			if ($this->debug === TRUE)
 			{
